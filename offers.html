@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers & Discounts - BusGo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/animations.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bus-alt text-primary me-2"></i>
+                <span class="fw-bold text-primary">Bus</span><span class="fw-bold text-danger">Go</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="offers.html"><i class="fas fa-tags me-1"></i> Offers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-bookings.html"><i class="fas fa-ticket-alt me-1"></i> My Bookings</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i> <span id="userNameDisplay">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="my-bookings.html"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline-primary" id="loginBtn" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-1"></i> Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="offers-hero py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-white">
+                    <h1 class="display-5 fw-bold mb-3">
+                        <i class="fas fa-gift me-2"></i>Amazing Offers
+                    </h1>
+                    <p class="lead mb-4">Save big on your bus travels with exclusive discounts and deals!</p>
+                    <div class="offer-stats d-flex gap-4">
+                        <div>
+                            <h3 class="mb-0">50+</h3>
+                            <small>Active Offers</small>
+                        </div>
+                        <div>
+                            <h3 class="mb-0">₹500</h3>
+                            <small>Max Discount</small>
+                        </div>
+                        <div>
+                            <h3 class="mb-0">10L+</h3>
+                            <small>Happy Customers</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center d-none d-lg-block">
+                    <i class="fas fa-percent fa-10x text-white opacity-25"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Categories -->
+    <section class="py-4 bg-white border-bottom">
+        <div class="container">
+            <div class="offer-categories d-flex flex-wrap gap-2 justify-content-center">
+                <button class="btn btn-primary offer-category-btn active" data-category="all">
+                    <i class="fas fa-th-large me-1"></i> All Offers
+                </button>
+                <button class="btn btn-outline-secondary offer-category-btn" data-category="first-time">
+                    <i class="fas fa-user-plus me-1"></i> First Time User
+                </button>
+                <button class="btn btn-outline-secondary offer-category-btn" data-category="festival">
+                    <i class="fas fa-star me-1"></i> Festival Offers
+                </button>
+                <button class="btn btn-outline-secondary offer-category-btn" data-category="route">
+                    <i class="fas fa-route me-1"></i> Route Specific
+                </button>
+                <button class="btn btn-outline-secondary offer-category-btn" data-category="operator">
+                    <i class="fas fa-bus me-1"></i> Operator Offers
+                </button>
+                <button class="btn btn-outline-secondary offer-category-btn" data-category="payment">
+                    <i class="fas fa-wallet me-1"></i> Payment Offers
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Offers Slider -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h4 class="mb-4">
+                <i class="fas fa-fire text-danger me-2"></i>Featured Offers
+                <span class="badge bg-danger ms-2">HOT</span>
+            </h4>
+            <div class="featured-offers-slider">
+                <div class="row g-4">
+                    <!-- Featured Offer 1 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="offer-card featured animate-fade-in">
+                            <div class="offer-badge hot">
+                                <i class="fas fa-fire"></i> HOT
+                            </div>
+                            <div class="offer-card-header gradient-1">
+                                <div class="offer-discount">
+                                    <span class="discount-value">₹150</span>
+                                    <span class="discount-label">OFF</span>
+                                </div>
+                                <div class="offer-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                            </div>
+                            <div class="offer-card-body">
+                                <h5 class="offer-title">FIRSTBUS</h5>
+                                <p class="offer-description">Get ₹150 off on your first bus booking!</p>
+                                <div class="offer-terms">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Min. booking ₹500 | Valid for new users
+                                    </small>
+                                </div>
+                                <div class="offer-validity mt-2">
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-clock me-1"></i>Valid till 31 Jan 2025
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="offer-card-footer">
+                                <div class="coupon-code">
+                                    <span>FIRSTBUS</span>
+                                    <button class="btn btn-sm btn-primary copy-btn" onclick="copyCoupon('FIRSTBUS')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Offer 2 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="offer-card featured animate-fade-in" style="animation-delay: 0.1s;">
+                            <div class="offer-badge new">
+                                <i class="fas fa-sparkles"></i> NEW
+                            </div>
+                            <div class="offer-card-header gradient-2">
+                                <div class="offer-discount">
+                                    <span class="discount-value">20%</span>
+                                    <span class="discount-label">OFF</span>
+                                </div>
+                                <div class="offer-icon">
+                                    <i class="fas fa-snowflake"></i>
+                                </div>
+                            </div>
+                            <div class="offer-card-body">
+                                <h5 class="offer-title">WINTER20</h5>
+                                <p class="offer-description">Winter special! 20% off on all AC buses</p>
+                                <div class="offer-terms">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Max discount ₹200 | AC buses only
+                                    </small>
+                                </div>
+                                <div class="offer-validity mt-2">
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-clock me-1"></i>Valid till 28 Feb 2025
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="offer-card-footer">
+                                <div class="coupon-code">
+                                    <span>WINTER20</span>
+                                    <button class="btn btn-sm btn-primary copy-btn" onclick="copyCoupon('WINTER20')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Offer 3 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="offer-card featured animate-fade-in" style="animation-delay: 0.2s;">
+                            <div class="offer-badge limited">
+                                <i class="fas fa-hourglass-half"></i> LIMITED
+                            </div>
+                            <div class="offer-card-header gradient-3">
+                                <div class="offer-discount">
+                                    <span class="discount-value">₹100</span>
+                                    <span class="discount-label">CASHBACK</span>
+                                </div>
+                                <div class="offer-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                            </div>
+                            <div class="offer-card-body">
+                                <h5 class="offer-title">UPIPAY100</h5>
+                                <p class="offer-description">Get ₹100 cashback on UPI payments</p>
+                                <div class="offer-terms">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Min. booking ₹400 | UPI only
+                                    </small>
+                                </div>
+                                <div class="offer-validity mt-2">
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-clock me-1"></i>Ends in 3 days!
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="offer-card-footer">
+                                <div class="coupon-code">
+                                    <span>UPIPAY100</span>
+                                    <button class="btn btn-sm btn-primary copy-btn" onclick="copyCoupon('UPIPAY100')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Offers Grid -->
+    <section class="py-5">
+        <div class="container">
+            <h4 class="mb-4"><i class="fas fa-tags me-2"></i>All Available Offers</h4>
+            <div class="row g-4" id="allOffersGrid">
+                <!-- Offer Card 1 - Route Specific -->
+                <div class="col-md-6 col-lg-3" data-category="route">
+                    <div class="offer-card-mini">
+                        <div class="offer-mini-header bg-primary">
+                            <span class="discount-badge">₹75 OFF</span>
+                        </div>
+                        <div class="offer-mini-body">
+                            <h6>MUMBAI75</h6>
+                            <p class="small text-muted mb-2">Mumbai routes special offer</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-calendar me-1"></i>Till 31 Jan</small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="copyCoupon('MUMBAI75')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 2 - Operator -->
+                <div class="col-md-6 col-lg-3" data-category="operator">
+                    <div class="offer-card-mini">
+                        <div class="offer-mini-header bg-success">
+                            <span class="discount-badge">15% OFF</span>
+                        </div>
+                        <div class="offer-mini-body">
+                            <h6>VRL15</h6>
+                            <p class="small text-muted mb-2">VRL Travels exclusive</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-calendar me-1"></i>Till 15 Feb</small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="copyCoupon('VRL15')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 3 - Festival -->
+                <div class="col-md-6 col-lg-3" data-category="festival">
+                    <div class="offer-card-mini">
+                        <div class="offer-mini-header bg-danger">
+                            <span class="discount-badge">₹200 OFF</span>
+                        </div>
+                        <div class="offer-mini-body">
+                            <h6>NEWYEAR200</h6>
+                            <p class="small text-muted mb-2">New Year celebration offer</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-calendar me-1"></i>Till 5 Jan</small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="copyCoupon('NEWYEAR200')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 4 - Payment -->
+                <div class="col-md-6 col-lg-3" data-category="payment">
+                    <div class="offer-card-mini">
+                        <div class="offer-mini-header bg-warning">
+                            <span class="discount-badge text-dark">₹50 CASHBACK</span>
+                        </div>
+                        <div class="offer-mini-body">
+                            <h6>PAYTM50</h6>
+                            <p class="small text-muted mb-2">Paytm wallet cashback</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-calendar me-1"></i>Till 31 Jan</small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="copyCoupon('PAYTM50')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 5 -->
+                <div class="col-md-6 col-lg-3" data-category="first-time">
+                    <div class="offer-card-mini">
+                        <div class="offer-mini-header bg-info">
+                            <span class="discount-badge">₹100 OFF</span>
+                        </div>
+                        <div class="offer-mini-body">
+                            <h6>WELCOME100</h6>
+                            <p class="small text-muted mb-2">Welcome bonus for new users</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-calendar me-1"></i>Always Valid</small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="copyCoupon('WELCOME100')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 6 -->
+                <div class="col-md-6 col-lg-3" data-category="route">
+                    <div class="offer-card-mini">
+                        <div class="offer-mini-header bg-secondary">
+                            <span class="discount-badge">10% OFF</span>
+                        </div>
+                        <div class="offer-mini-body">
+                            <h6>DELHI10</h6>
+                            <p class="small text-muted mb-2">Delhi to all routes</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-calendar me-1"></i>Till 28 Feb</small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="copyCoupon('DELHI10')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 7 -->
+                <div class="col-md-6 col-lg-3" data-category="operator">
+                    <div class="offer-card-mini">
+                        <div class="offer-mini-header bg-primary">
+                            <span class="discount-badge">₹125 OFF</span>
+                        </div>
+                        <div class="offer-mini-body">
+                            <h6>ORANGE125</h6>
+                            <p class="small text-muted mb-2">Orange Travels special</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-calendar me-1"></i>Till 20 Jan</small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="copyCoupon('ORANGE125')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 8 -->
+                <div class="col-md-6 col-lg-3" data-category="payment">
+                    <div class="offer-card-mini">
+                        <div class="offer-mini-header bg-success">
+                            <span class="discount-badge">₹75 CASHBACK</span>
+                        </div>
+                        <div class="offer-mini-body">
+                            <h6>GPAY75</h6>
+                            <p class="small text-muted mb-2">Google Pay exclusive</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-calendar me-1"></i>Till 15 Jan</small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="copyCoupon('GPAY75')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h4 class="text-center mb-5"><i class="fas fa-question-circle me-2"></i>How to Use Coupons</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="how-to-card text-center p-4">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-copy fa-2x text-primary mb-3"></i>
+                        <h6>Copy Coupon Code</h6>
+                        <p class="small text-muted">Click the copy button on any offer card to copy the coupon code</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="how-to-card text-center p-4">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-bus fa-2x text-primary mb-3"></i>
+                        <h6>Select Your Bus</h6>
+                        <p class="small text-muted">Search and select your preferred bus for travel</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="how-to-card text-center p-4">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-tags fa-2x text-primary mb-3"></i>
+                        <h6>Apply at Checkout</h6>
+                        <p class="small text-muted">Paste the coupon code at payment page and save!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="text-white-50 small mb-0">© 2024 BusGo. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copy Toast -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="copyToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fas fa-check-circle me-2"></i>Coupon code copied!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="fas fa-sign-in-alt text-primary me-2"></i>Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Login As</label>
+                            <select class="form-select" id="loginRole">
+                                <option value="user">User</option>
+                                <option value="operator">Bus Operator</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/mock-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Copy coupon to clipboard
+        function copyCoupon(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                const toast = new bootstrap.Toast(document.getElementById('copyToast'));
+                toast.show();
+            });
+        }
+
+        // Filter offers by category
+        document.querySelectorAll('.offer-category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.offer-category-btn').forEach(b => {
+                    b.classList.remove('btn-primary');
+                    b.classList.add('btn-outline-secondary');
+                });
+                this.classList.remove('btn-outline-secondary');
+                this.classList.add('btn-primary');
+
+                const category = this.dataset.category;
+                const cards = document.querySelectorAll('#allOffersGrid > div');
+                
+                cards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        card.classList.add('animate-fade-in');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
